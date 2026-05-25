@@ -1,21 +1,48 @@
 import socket
 import protocol
+import data
+
+albums = data.load_data()
+
+def list_to_response(result):
+
+    if not result:
+        return "Not found"
+
+    return ", ".join(result)
 
 
-def handle_request(code, data):
+def handle_request(code, client_data):
 
-    responses = {
-        protocol.GET_ALBUMS: "Default albums response",
-        protocol.GET_ALBUM_SONGS: "Default album songs response",
-        protocol.GET_SONG_LENGTH: "Default song length response",
-        protocol.GET_SONG_LYRICS: "Default song lyrics response",
-        protocol.GET_SONG_ALBUM: "Default song album response",
-        protocol.SEARCH_SONG_BY_NAME: "Default search by name response",
-        protocol.SEARCH_SONG_BY_LYRICS: "Default search by lyrics response",
-        protocol.QUIT: "Goodbye"
-    }
+    if code == protocol.GET_ALBUMS:
+        result = data.get_albums(albums)
+        return list_to_response(result)
 
-    return responses.get(code, "Unknown command")
+    elif code == protocol.GET_ALBUM_SONGS:
+        result = data.get_album_songs(albums, client_data)
+        return list_to_response(result)
+
+    elif code == protocol.GET_SONG_LENGTH:
+        return data.get_song_length(albums, client_data)
+
+    elif code == protocol.GET_SONG_LYRICS:
+        return data.get_song_lyrics(albums, client_data)
+
+    elif code == protocol.GET_SONG_ALBUM:
+        return data.get_song_album(albums, client_data)
+
+    elif code == protocol.SEARCH_SONG_BY_NAME:
+        result = data.search_song_by_name(albums, client_data)
+        return list_to_response(result)
+
+    elif code == protocol.SEARCH_SONG_BY_LYRICS:
+        result = data.search_song_by_lyrics(albums, client_data)
+        return list_to_response(result)
+
+    elif code == protocol.QUIT:
+        return "Goodbye"
+
+    return "Unknown command"
 
 
 def main():

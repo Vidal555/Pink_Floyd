@@ -2,7 +2,7 @@ IP = "127.0.0.1"
 
 PORT = 8820
 
-BUFFER_SIZE = 4096
+BUFFER_SIZE = 100000
 
 WELCOME_MSG = "Welcome to the Pink-Floyd Server!"
 
